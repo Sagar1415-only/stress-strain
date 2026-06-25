@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stress-Strain ML Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Faculty Demo</p>
+          <h1>ML-Based Prediction of Stress-Strain Behavior</h1>
+          <p class="summary">Predict mechanical response from material properties and load conditions in seconds.</p>
+        </div>
+        <div class="metric-strip">
+          <div><span id="mae">--</span><small>MAE (MPa)</small></div>
+          <div><span id="rmse">--</span><small>RMSE (MPa)</small></div>
+          <div><span id="r2">--</span><small>R2 Score</small></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form class="panel" id="controls">
+          <h2>Input Conditions</h2>
+          <label>Young's Modulus (GPa)<input name="youngs_modulus_gpa" type="number" min="40" max="250" step="1" value="200"></label>
+          <label>Yield Strength (MPa)<input name="yield_strength_mpa" type="number" min="80" max="1200" step="5" value="420"></label>
+          <label>Poisson's Ratio<input name="poisson_ratio" type="number" min="0.20" max="0.42" step="0.01" value="0.30"></label>
+          <label>Applied Force (kN)<input name="force_kn" type="number" min="1" max="180" step="1" value="45"></label>
+          <label>Area (mm2)<input name="area_mm2" type="number" min="40" max="1600" step="10" value="320"></label>
+          <label>Constraint Factor<input name="constraint_factor" type="number" min="0.5" max="1.8" step="0.05" value="1.10"></label>
+          <label>Loading Type
+            <select name="loading_type">
+              <option>Tensile</option>
+              <option>Compression</option>
+              <option>Bending</option>
+              <option>Torsion</option>
+            </select>
+          </label>
+          <button type="submit">Update Prediction</button>
+        </form>
+
+        <section class="plot-panel">
+          <div class="plot-header">
+            <div>
+              <h2>Predicted Stress-Strain Curve</h2>
+              <p id="status">Loading trained model...</p>
+            </div>
+            <div class="result-pill"><span id="peakStress">--</span> MPa peak</div>
+          </div>
+          <canvas id="chart" width="980" height="560"></canvas>
+        </section>
+      </section>
+
+      <section class="insights">
+        <article>
+          <h3>Why ML?</h3>
+          <p>Rapid prediction reduces the need for repeated destructive testing and helps compare design choices early.</p>
+        </article>
+        <article>
+          <h3>Model Inputs</h3>
+          <p>The model combines material strength, elasticity, constraint effect, loading mode, and equivalent stress.</p>
+        </article>
+        <article>
+          <h3>Engineering Use</h3>
+          <p>The plotted curve can be compared against FEA or tensile-test data during validation.</p>
+        </article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
